@@ -1,6 +1,6 @@
 Name:           adreno
-Version:        1.877.5
-%global source_release 2
+Version:        1.887.7
+%global source_release 1
 Release:        %{source_release}%{?dist}
 Summary:        Qualcomm Adreno userspace GPU driver libraries
 
@@ -9,7 +9,7 @@ Summary:        Qualcomm Adreno userspace GPU driver libraries
 
 License:        Qualcomm.nologin.binaries.license
 URL:            https://www.qualcomm.com/processors/adreno
-Source0:        https://qartifactory-edge.qualcomm.com/artifactory/qsc_releases/software/chip/component/gfx-adreno.le.0.0/260922.1/prebuilt_rpm/%{name}-%{version}_1.el10.%{_arch}.tar.gz
+Source0:        https://qartifactory-edge.qualcomm.com/artifactory/qsc_releases/software/chip/component/gfx-adreno.le.0.0/261206/prebuilt_rpm/%{name}-%{version}_1.el10.%{_arch}.tar.gz
 
 ExclusiveArch:  aarch64
 BuildRequires:  patchelf
@@ -103,9 +103,12 @@ install -d %{buildroot}%{_libdir}/environment.d
 install -d %{buildroot}%{_libdir}/adreno-common
 install -d %{buildroot}%{_libdir}/adreno-vulkan
 
-install -pm 0755 usr/lib64/adreno/libadreno-llvm-glnext.so.1.0.0 %{buildroot}%{_libdir}/adreno/
-install -pm 0755 usr/lib64/adreno/libadreno-llvm-qcom.so.1.0.0 %{buildroot}%{_libdir}/adreno/
-install -pm 0755 usr/lib64/adreno/libadreno-llvm-qgl.so.1.0.0 %{buildroot}%{_libdir}/adreno/
+install -pm 0755 usr/lib64/adreno/libadreno-QCGPUCompiler.so.1.0.0 %{buildroot}%{_libdir}/adreno/
+install -pm 0755 usr/lib64/adreno/libadreno-QCGPUCompilerCore.so.1.0.0 %{buildroot}%{_libdir}/adreno/
+install -pm 0755 usr/lib64/adreno/libadreno-qclccompiler-lgc.so.1.0.0 %{buildroot}%{_libdir}/adreno/
+install -pm 0755 usr/lib64/adreno/libadreno-qclccompiler.so.1.0.0 %{buildroot}%{_libdir}/adreno/
+install -pm 0755 usr/lib64/adreno/libadreno-qgpucompiler-lgc.so.1.0.0 %{buildroot}%{_libdir}/adreno/
+install -pm 0755 usr/lib64/adreno/libadreno-qgpucompilercore-lgc.so.1.0.0 %{buildroot}%{_libdir}/adreno/
 install -pm 0755 usr/lib64/adreno/libadreno-gsl.so.1.0.0 %{buildroot}%{_libdir}/adreno/
 install -pm 0755 usr/lib64/adreno/libadreno-utils.so.1.0.0 %{buildroot}%{_libdir}/adreno/
 install -pm 0755 usr/lib64/adreno/libadreno-q3dtools.so.1.0.0 %{buildroot}%{_libdir}/adreno/
@@ -122,9 +125,12 @@ install -pm 0755 usr/lib64/adreno/libadreno-vulkan.so.1.0.0 %{buildroot}%{_libdi
 find %{buildroot}%{_libdir}/adreno -maxdepth 1 -type f -name '*.so*' \
     -exec patchelf --set-rpath '$ORIGIN' {} +
 
-ln -s libadreno-llvm-glnext.so.1.0.0 %{buildroot}%{_libdir}/adreno/libadreno-llvm-glnext.so.1
-ln -s libadreno-llvm-qcom.so.1.0.0 %{buildroot}%{_libdir}/adreno/libadreno-llvm-qcom.so.1
-ln -s libadreno-llvm-qgl.so.1.0.0 %{buildroot}%{_libdir}/adreno/libadreno-llvm-qgl.so.1
+ln -s libadreno-QCGPUCompiler.so.1.0.0 %{buildroot}%{_libdir}/adreno/libadreno-QCGPUCompiler.so.1
+ln -s libadreno-QCGPUCompilerCore.so.1.0.0 %{buildroot}%{_libdir}/adreno/libadreno-QCGPUCompilerCore.so.1
+ln -s libadreno-qclccompiler-lgc.so.1.0.0 %{buildroot}%{_libdir}/adreno/libadreno-qclccompiler-lgc.so.1
+ln -s libadreno-qclccompiler.so.1.0.0 %{buildroot}%{_libdir}/adreno/libadreno-qclccompiler.so.1
+ln -s libadreno-qgpucompiler-lgc.so.1.0.0 %{buildroot}%{_libdir}/adreno/libadreno-qgpucompiler-lgc.so.1
+ln -s libadreno-qgpucompilercore-lgc.so.1.0.0 %{buildroot}%{_libdir}/adreno/libadreno-qgpucompilercore-lgc.so.1
 ln -s libadreno-gsl.so.1.0.0 %{buildroot}%{_libdir}/adreno/libadreno-gsl.so.1
 ln -s libadreno-utils.so.1.0.0 %{buildroot}%{_libdir}/adreno/libadreno-utils.so.1
 ln -s libadreno-q3dtools.so.1.0.0 %{buildroot}%{_libdir}/adreno/libadreno-q3dtools.so.1
@@ -161,9 +167,12 @@ done
 %license %{_licensedir}/%{name}-common/LICENSE
 %doc %{_docdir}/%{name}-common/NOTICE
 %dir %{_libdir}/adreno
-%{_libdir}/adreno/libadreno-llvm-glnext.so.1*
-%{_libdir}/adreno/libadreno-llvm-qcom.so.1*
-%{_libdir}/adreno/libadreno-llvm-qgl.so.1*
+%{_libdir}/adreno/libadreno-QCGPUCompiler.so.1*
+%{_libdir}/adreno/libadreno-QCGPUCompilerCore.so.1*
+%{_libdir}/adreno/libadreno-qclccompiler-lgc.so.1*
+%{_libdir}/adreno/libadreno-qclccompiler.so.1*
+%{_libdir}/adreno/libadreno-qgpucompiler-lgc.so.1*
+%{_libdir}/adreno/libadreno-qgpucompilercore-lgc.so.1*
 %{_libdir}/adreno/libadreno-gsl.so.1*
 %{_libdir}/adreno/libadreno-utils.so.1*
 %{_libdir}/adreno/libadreno-q3dtools.so.1*
@@ -215,6 +224,9 @@ done
 %{_datadir}/vulkan/icd.d/adrenovk.json
 
 %changelog
+* Wed Dec 09 2026 Maintainers.pkg-rpm-adreno <Maintainers.pkg-rpm-adreno@qualcomm.com> - 1.887.7-1
+- New upstream release.
+
 * Fri Sep 25 2026 Maintainers.pkg-rpm-adreno <Maintainers.pkg-rpm-adreno@qualcomm.com> - 1.877.5-2
 - Update dependencies in spec file.
 
