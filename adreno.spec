@@ -1,5 +1,5 @@
 Name:           adreno
-Version:        1.887.7
+Version:        1.887.8
 %global source_release 1
 Release:        %{source_release}%{?dist}
 Summary:        Qualcomm Adreno userspace GPU driver libraries
@@ -9,7 +9,7 @@ Summary:        Qualcomm Adreno userspace GPU driver libraries
 
 License:        Qualcomm.nologin.binaries.license
 URL:            https://www.qualcomm.com/processors/adreno
-Source0:        https://qartifactory-edge.qualcomm.com/artifactory/qsc_releases/software/chip/component/gfx-adreno.le.0.0/261206/prebuilt_rpm/%{name}-%{version}_1.el10.%{_arch}.tar.gz
+Source0:        https://qartifactory-edge.qualcomm.com/artifactory/qsc_releases/software/chip/component/gfx-adreno.le.0.0/261210/prebuilt_rpm/%{name}-%{version}_1.el10.%{_arch}.tar.gz
 
 ExclusiveArch:  aarch64
 BuildRequires:  patchelf
@@ -224,6 +224,9 @@ done
 %{_datadir}/vulkan/icd.d/adrenovk.json
 
 %changelog
+* Thu Dec 11 2026 Maintainers.pkg-rpm-adreno <Maintainers.pkg-rpm-adreno@qualcomm.com> - 1.887.8-1
+- New upstream release.
+
 * Wed Dec 09 2026 Maintainers.pkg-rpm-adreno <Maintainers.pkg-rpm-adreno@qualcomm.com> - 1.887.7-1
 - New upstream release.
 
